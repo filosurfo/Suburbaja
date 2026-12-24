@@ -14,6 +14,11 @@
   <span id="modo" class="pill"></span>
 </header>
 
+<div id="banner" hidden>
+  <span>📍 Estás compartiendo tu ubicación</span>
+  <button id="detener" type="button">Detener</button>
+</div>
+
 <div id="map"></div>
 
 <main id="panel">
@@ -21,6 +26,15 @@
     <h2>Reportar el camión</h2>
     <label for="lugar">¿Dónde la viste?</label>
     <select id="lugar"></select>
+
+    <div id="otroBox" hidden>
+      <label for="buscar">Escribe la colonia o referencia, o toca el mapa</label>
+      <div class="fila">
+        <input id="buscar" type="text" placeholder="Ej: Plaza Carrousel, Presa, Cuauhtémoc Sur">
+        <button id="btnBuscar" type="button">Buscar</button>
+      </div>
+      <p id="otroInfo" class="hint"></p>
+    </div>
 
     <label>¿Hacia dónde va?</label>
     <div class="dirs">
@@ -40,6 +54,22 @@
   </section>
 
   <section>
+    <h2>Voy a bordo del camión</h2>
+    <p class="hint">Si vas viajando en el camión, comparte tu ubicación y ayuda a quienes lo esperan.</p>
+    <div id="shareOff">
+      <label>¿Hacia dónde va?</label>
+      <div class="dirs">
+        <button type="button" class="dir" id="sdirIda">Hacia Tecate / El Hongo</button>
+        <button type="button" class="dir" id="sdirVuelta">Hacia Tijuana</button>
+      </div>
+      <label class="check"><input type="checkbox" id="confirmo"> Confirmo que voy a bordo del camión</label>
+      <button id="btnCompartirGPS" class="primary" type="button">Compartir mi ubicación</button>
+      <p class="hint">Se comparte solo tu posición aproximada, de forma anónima: sin nombre, sin cuenta y sin guardar tu identidad. Se detiene cuando presiones Detener o cierres la app, y la pantalla debe permanecer encendida mientras compartes. La app te pedirá permiso de ubicación.</p>
+    </div>
+    <p id="msgGPS" class="hint" role="status"></p>
+  </section>
+
+  <section>
     <h2>Camiones activos <span id="cuenta"></span></h2>
     <ul id="lista"></ul>
   </section>
@@ -50,8 +80,8 @@
 
   <footer>
     <p class="disclaimer">
-      Las ubicaciones mostradas son estimaciones calculadas a partir de los reportes de la comunidad y de las condiciones
-      de tráfico esperadas. No son en tiempo real y pueden no coincidir con la posición real de la unidad. Úsalo solo como referencia.
+      Las ubicaciones mostradas son estimaciones calculadas a partir de los reportes de la comunidad, de ubicaciones que algunos
+      pasajeros deciden compartir y de las condiciones de tráfico esperadas. No son en tiempo real y pueden no coincidir con la posición real de la unidad. Úsalo solo como referencia.
       Proyecto comunitario sin fines de lucro, sin afiliación con transportistas, WhatsApp ni Google.
     </p>
   </footer>

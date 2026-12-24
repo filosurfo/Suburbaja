@@ -25,6 +25,14 @@ GitHub Pages solo sirve archivos estáticos. Sin backend, cada persona solo ver�
 2. En SQL Editor ejecuta el contenido de `supabase.sql`.
 3. En `config.js` pega la URL del proyecto y la clave `anon` (es pública por diseño; la protección está en las políticas del SQL).
 
+## Ubicación manual y ubicación compartida en vivo
+
+- **Otro lugar:** en el formulario de reporte se puede elegir "Otro lugar", escribir una referencia (se busca con OpenStreetMap) o tocar el mapa. El punto debe quedar a menos de 3 km de la ruta.
+- **Voy a bordo del camión:** un pasajero puede compartir su GPS. La app muestra un aviso rojo mientras comparte, pide confirmar que va a bordo, usa solo posición aproximada y anónima (sin nombre ni cuenta), y se detiene al presionar Detener, al cerrar la app o tras 2 horas. Si el GPS queda a más de 1.5 km de la ruta, no se publica.
+- Una página web no puede rastrear en segundo plano: si el celular se bloquea o cambia de app, se pausa el envío. La app intenta mantener la pantalla encendida mientras se comparte.
+- Los datos se muestran pocos minutos y se borran automáticamente después de 1 día.
+- Para activarlo hay que correr `supabase_v2.sql` una vez en el SQL Editor (después de `supabase.sql`).
+
 ## Ajustes en `config.js`
 
 - `lugares`: puntos de la ruta en orden Tijuana, Tecate, El Hongo. Las coordenadas son aproximadas, verifícalas en Google Maps. Si el camión usa la carretera libre y no la cuota, agrega puntos intermedios para que la ruta calculada siga el camino real.

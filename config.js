@@ -6,6 +6,11 @@ window.CONFIG = {
   // Minutos que un reporte sigue siendo válido
   vigenciaMin: 45,
 
+  // Ubicación compartida en vivo por pasajeros
+  vigenciaVivaMin: 3,        // minutos sin recibir señal para dejar de mostrar al camión
+  intervaloGPSSeg: 15,       // cada cuántos segundos se envía la ubicación
+  maxCompartirMin: 120,      // tiempo máximo que se puede compartir de corrido
+
   // Segundos mínimos entre reportes del mismo dispositivo (anti spam)
   esperaEntreReportesSeg: 30,
 

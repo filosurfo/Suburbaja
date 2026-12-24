@@ -17,14 +17,19 @@
     return { pts, cum, total: cum[cum.length - 1] };
   }
 
-  // Distancia (km) desde el inicio de la ruta hasta el punto más cercano a lat,lng
-  function projectOnRoute(route, lat, lng) {
+  // Punto de la ruta más cercano a lat,lng: {d: km desde el inicio, dist: km de separación}
+  function nearest(route, lat, lng) {
     let best = 0, bestD = Infinity;
     for (let i = 0; i < route.pts.length; i++) {
       const d = haversine(route.pts[i], [lat, lng]);
       if (d < bestD) { bestD = d; best = i; }
     }
-    return route.cum[best];
+    return { d: route.cum[best], dist: bestD };
+  }
+
+  // Distancia (km) desde el inicio de la ruta hasta el punto más cercano a lat,lng
+  function projectOnRoute(route, lat, lng) {
+    return nearest(route, lat, lng).d;
   }
 
   function pointAt(route, d) {
@@ -74,11 +79,12 @@
   // reportes: [{ts, lugar, dir}]  lugarD: km de cada lugar sobre la ruta
   function buildUnits(reportes, lugarD, route, cfg, now) {
     const vig = cfg.vigenciaMin * 60000;
-    const sorted = reportes.filter((r) => now - r.ts <= vig && lugarD[r.lugar] !== undefined)
+    const dOf = (r) => (r.d !== undefined ? r.d : lugarD[r.lugar]);
+    const sorted = reportes.filter((r) => now - r.ts <= vig && dOf(r) !== undefined)
       .sort((a, b) => a.ts - b.ts);
     const units = [];
     for (const r of sorted) {
-      const d = lugarD[r.lugar];
+      const d = dOf(r);
       let match = null;
       for (const u of units) {
         if (u.dir !== r.dir || r.ts - u.t0 > vig) continue;
@@ -86,9 +92,9 @@
         if (Math.abs(est - d) <= 2.5) { match = u; break; }
       }
       if (match) {
-        match.d0 = d; match.t0 = r.ts; match.lugar = r.lugar; match.reportes++;
+        match.d0 = d; match.t0 = r.ts; match.lugar = r.lugar; match.etiqueta = r.etiqueta; match.reportes++;
       } else {
-        units.push({ dir: r.dir, d0: d, t0: r.ts, lugar: r.lugar, reportes: 1 });
+        units.push({ dir: r.dir, d0: d, t0: r.ts, lugar: r.lugar, etiqueta: r.etiqueta, reportes: 1 });
       }
     }
     return units.map((u, i) => {
@@ -99,6 +105,7 @@
         id: i + 1,
         dir: u.dir,
         lugar: u.lugar,
+        etiqueta: u.etiqueta,
         reportes: u.reportes,
         minutos,
         d: dEst,
@@ -136,7 +143,7 @@
     return { lugar, dir };
   }
 
-  const api = { haversine, buildRoute, projectOnRoute, pointAt, trafficFactor, speedKmh, advance, buildUnits, parseMensaje };
+  const api = { haversine, buildRoute, nearest, projectOnRoute, pointAt, trafficFactor, speedKmh, advance, buildUnits, parseMensaje };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Logic = api;
 })(typeof window !== "undefined" ? window : globalThis);
