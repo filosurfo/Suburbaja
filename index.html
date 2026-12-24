@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>Camión Tijuana Tecate</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Camión Tijuana · Tecate · El Hongo</h1>
+  <span id="modo" class="pill"></span>
+</header>
+
+<div id="map"></div>
+
+<main id="panel">
+  <section>
+    <h2>Reportar el camión</h2>
+    <label for="lugar">¿Dónde la viste?</label>
+    <select id="lugar"></select>
+
+    <label>¿Hacia dónde va?</label>
+    <div class="dirs">
+      <button type="button" class="dir" data-dir="1" id="dirIda">Hacia Tecate / El Hongo</button>
+      <button type="button" class="dir" data-dir="-1" id="dirVuelta">Hacia Tijuana</button>
+    </div>
+
+    <button id="enviar" class="primary" type="button">Enviar reporte</button>
+    <p id="msg" class="hint" role="status"></p>
+
+    <details>
+      <summary>Pegar mensaje de WhatsApp</summary>
+      <p class="hint">Copia un mensaje del grupo y pégalo aquí. La app intenta detectar el lugar y la dirección, y tú confirmas antes de enviar.</p>
+      <textarea id="wpp" rows="3" placeholder="Ej: ya pasó por la presa rumbo a Tecate"></textarea>
+      <button id="detectar" type="button">Detectar</button>
+    </details>
+  </section>
+
+  <section>
+    <h2>Camiones activos <span id="cuenta"></span></h2>
+    <ul id="lista"></ul>
+  </section>
+
+  <section>
+    <button id="compartir" type="button">Compartir esta app en el grupo de WhatsApp</button>
+  </section>
+
+  <footer>
+    <p class="disclaimer">
+      Las ubicaciones mostradas son estimaciones calculadas a partir de los reportes de la comunidad y de las condiciones
+      de tráfico esperadas. No son en tiempo real y pueden no coincidir con la posición real de la unidad. Úsalo solo como referencia.
+      Proyecto comunitario sin fines de lucro, sin afiliación con transportistas, WhatsApp ni Google.
+    </p>
+  </footer>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="config.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

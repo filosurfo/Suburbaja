@@ -1,0 +1,31 @@
+:root { --verde:#0f766e; --verde2:#14b8a6; --gris:#64748b; --borde:#e2e8f0; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:#0f172a; background:#f8fafc; }
+body { display:flex; flex-direction:column; }
+header { background:var(--verde); color:#fff; padding:10px 14px; padding-top:calc(10px + env(safe-area-inset-top)); display:flex; align-items:center; justify-content:space-between; gap:8px; }
+header h1 { font-size:16px; margin:0; font-weight:650; }
+.pill { font-size:11px; background:rgba(255,255,255,.2); padding:3px 8px; border-radius:99px; white-space:nowrap; }
+#map { height:46vh; min-height:260px; width:100%; z-index:0; }
+main { flex:1; overflow:auto; padding:12px 14px calc(20px + env(safe-area-inset-bottom)); }
+section { background:#fff; border:1px solid var(--borde); border-radius:12px; padding:12px; margin-bottom:12px; }
+h2 { font-size:15px; margin:0 0 8px; }
+label { display:block; font-size:13px; color:var(--gris); margin:8px 0 4px; }
+select, textarea { width:100%; padding:10px; font-size:16px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font-family:inherit; }
+button { font-size:15px; padding:10px 12px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-family:inherit; }
+button.primary { width:100%; margin-top:12px; background:var(--verde); color:#fff; border-color:var(--verde); font-weight:600; }
+button:disabled { opacity:.5; cursor:not-allowed; }
+.dirs { display:flex; gap:8px; }
+.dir { flex:1; font-size:14px; }
+.dir.on { background:var(--verde2); color:#fff; border-color:var(--verde2); font-weight:600; }
+.hint { font-size:12px; color:var(--gris); margin:8px 0 0; }
+details { margin-top:12px; }
+summary { cursor:pointer; font-size:14px; color:var(--verde); }
+#detectar { margin-top:8px; }
+#lista { list-style:none; margin:0; padding:0; }
+#lista li { padding:8px 0; border-top:1px solid var(--borde); font-size:14px; cursor:pointer; }
+#lista li:first-child { border-top:0; }
+#lista small { display:block; color:var(--gris); font-size:12px; margin-top:2px; }
+#compartir { width:100%; }
+.disclaimer { font-size:10.5px; line-height:1.4; color:#94a3b8; margin:4px 0 0; text-align:center; }
+.bus { font-size:22px; line-height:1; text-align:center; filter:drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
+.stop { background:#fff; border:2px solid var(--verde); border-radius:50%; }
