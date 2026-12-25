@@ -440,6 +440,10 @@
 
   $("modo").textContent = usaNube ? "Reportes compartidos" : "Modo local (demo)";
 
+  // ---------- Aviso de derechos ----------
+  $("derechos").textContent = "© " + (cfg.anio || new Date().getFullYear()) + " " + (cfg.autor || "") +
+    ". Todos los derechos reservados. Mapa © colaboradores de OpenStreetMap.";
+
   // ---------- Tema claro / oscuro ----------
   function aplicarTema(t, guardar) {
     document.documentElement.setAttribute("data-tema", t);

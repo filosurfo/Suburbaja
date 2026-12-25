@@ -1,5 +1,9 @@
 // Configuración de la app. Edita solo este archivo.
 window.CONFIG = {
+  // Nombre que aparece en el aviso de derechos al final de la página
+  autor: "Jesus McKay",
+  anio: 2026,
+
   // Velocidad promedio del camión en km/h con tráfico normal (incluye paradas)
   velocidadBaseKmh: 40,
 

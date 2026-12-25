@@ -54,3 +54,7 @@ La estimación usa un factor de tráfico por horario (`trafficFactor` en `logic.
 ## Moderación
 
 Cualquiera puede enviar reportes. La app limita a un reporte cada 30 segundos por dispositivo, y las políticas del SQL impiden editar o borrar. Si hay abuso, se puede agregar una verificación (por ejemplo Cloudflare Turnstile) o un administrador del grupo que apruebe reportes.
+
+## Derechos
+
+Copyright 2026 Jesus McKay. Todos los derechos reservados. Consulta el archivo `LICENSE`. Leaflet y los datos de OpenStreetMap conservan sus propias licencias.
