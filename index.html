@@ -4,7 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Aplica el tema guardado (o el del sistema) antes de dibujar la página, para evitar parpadeos
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("tema"); } catch (e) {}
+    if (t !== "dark" && t !== "light") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-tema", t);
+  })();
+</script>
 <title>Camión Tijuana Tecate</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Camión TJ-Tecate">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,6 +28,7 @@
 <header>
   <h1>Camión Tijuana · Tecate · El Hongo</h1>
   <span id="modo" class="pill"></span>
+  <button id="tema" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema"></button>
 </header>
 
 <div id="banner" hidden>
@@ -75,7 +92,9 @@
   </section>
 
   <section>
-    <button id="compartir" type="button">Compartir esta app en el grupo de WhatsApp</button>
+    <button id="instalar" class="primary" type="button" hidden>Instalar como app en mi celular</button>
+    <p id="instalarIOS" class="hint" hidden>Para instalarla en iPhone: toca el botón Compartir de Safari y elige "Agregar a pantalla de inicio".</p>
+    <button id="compartir" type="button" style="width:100%;margin-top:8px">Compartir esta app en el grupo de WhatsApp</button>
   </section>
 
   <footer>

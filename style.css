@@ -1,41 +1,60 @@
-:root { --verde:#0f766e; --verde2:#14b8a6; --gris:#64748b; --borde:#e2e8f0; }
+:root {
+  --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#64748b; --borde:#e2e8f0;
+  --input:#ffffff; --input-borde:#cbd5e1; --verde:#0f766e; --verde2:#14b8a6; --header:#0f766e;
+  --tenue:#94a3b8; --link:#0f766e; --error:#b91c1c; --ok:#0f766e;
+}
+html[data-tema="dark"] {
+  --bg:#0b1220; --card:#131c2e; --text:#e5e7eb; --muted:#94a3b8; --borde:#243148;
+  --input:#0f172a; --input-borde:#334155; --verde:#14b8a6; --verde2:#0f9488; --header:#0b3b38;
+  --tenue:#64748b; --link:#5eead4; --error:#f87171; --ok:#5eead4;
+  color-scheme: dark;
+}
+html { color-scheme: light; }
 * { box-sizing:border-box; }
-html, body { margin:0; height:100%; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:#0f172a; background:#f8fafc; }
+html, body { margin:0; height:100%; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--text); background:var(--bg); }
 body { display:flex; flex-direction:column; }
-header { background:var(--verde); color:#fff; padding:10px 14px; padding-top:calc(10px + env(safe-area-inset-top)); display:flex; align-items:center; justify-content:space-between; gap:8px; }
-header h1 { font-size:16px; margin:0; font-weight:650; }
+header { background:var(--header); color:#fff; padding:10px 14px; padding-top:calc(10px + env(safe-area-inset-top)); display:flex; align-items:center; justify-content:space-between; gap:8px; }
+header h1 { font-size:16px; margin:0; font-weight:650; flex:1; }
 .pill { font-size:11px; background:rgba(255,255,255,.2); padding:3px 8px; border-radius:99px; white-space:nowrap; }
+#tema { padding:4px 9px; font-size:16px; line-height:1; background:rgba(255,255,255,.15); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:99px; }
 #map { height:46vh; min-height:260px; width:100%; z-index:0; }
 main { flex:1; overflow:auto; padding:12px 14px calc(20px + env(safe-area-inset-bottom)); }
-section { background:#fff; border:1px solid var(--borde); border-radius:12px; padding:12px; margin-bottom:12px; }
+section { background:var(--card); border:1px solid var(--borde); border-radius:12px; padding:12px; margin-bottom:12px; }
 h2 { font-size:15px; margin:0 0 8px; }
-label { display:block; font-size:13px; color:var(--gris); margin:8px 0 4px; }
-select, textarea { width:100%; padding:10px; font-size:16px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font-family:inherit; }
-button { font-size:15px; padding:10px 12px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-family:inherit; }
+label { display:block; font-size:13px; color:var(--muted); margin:8px 0 4px; }
+select, textarea, input[type=text] { width:100%; padding:10px; font-size:16px; border:1px solid var(--input-borde); border-radius:8px; background:var(--input); color:var(--text); font-family:inherit; }
+input[type=text] { flex:1; min-width:0; width:auto; }
+button { font-size:15px; padding:10px 12px; border-radius:8px; border:1px solid var(--input-borde); background:var(--input); color:var(--text); cursor:pointer; font-family:inherit; }
 button.primary { width:100%; margin-top:12px; background:var(--verde); color:#fff; border-color:var(--verde); font-weight:600; }
+html[data-tema="dark"] button.primary { color:#042f2e; }
 button:disabled { opacity:.5; cursor:not-allowed; }
 .dirs { display:flex; gap:8px; }
 .dir { flex:1; font-size:14px; }
 .dir.on { background:var(--verde2); color:#fff; border-color:var(--verde2); font-weight:600; }
-.hint { font-size:12px; color:var(--gris); margin:8px 0 0; }
+html[data-tema="dark"] .dir.on { color:#042f2e; }
+.hint { font-size:12px; color:var(--muted); margin:8px 0 0; }
 details { margin-top:12px; }
-summary { cursor:pointer; font-size:14px; color:var(--verde); }
+summary { cursor:pointer; font-size:14px; color:var(--link); }
 #detectar { margin-top:8px; }
 #lista { list-style:none; margin:0; padding:0; }
 #lista li { padding:8px 0; border-top:1px solid var(--borde); font-size:14px; cursor:pointer; }
 #lista li:first-child { border-top:0; }
-#lista small { display:block; color:var(--gris); font-size:12px; margin-top:2px; }
+#lista small { display:block; color:var(--muted); font-size:12px; margin-top:2px; }
 #compartir { width:100%; }
-.disclaimer { font-size:10.5px; line-height:1.4; color:#94a3b8; margin:4px 0 0; text-align:center; }
+.disclaimer { font-size:10.5px; line-height:1.4; color:var(--tenue); margin:4px 0 0; text-align:center; }
 .bus { font-size:22px; line-height:1; text-align:center; filter:drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
 .stop { background:#fff; border:2px solid var(--verde); border-radius:50%; }
-
-input[type=text] { flex:1; min-width:0; padding:10px; font-size:16px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit; }
 .fila { display:flex; gap:8px; }
-.check { display:flex; align-items:center; gap:8px; color:#0f172a; font-size:14px; margin:12px 0 0; }
+.check { display:flex; align-items:center; gap:8px; color:var(--text); font-size:14px; margin:12px 0 0; }
 .check input { width:18px; height:18px; }
 #banner { background:#b91c1c; color:#fff; padding:8px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:14px; }
 #banner[hidden] { display:none; }
 #banner button { background:#fff; color:#b91c1c; border-color:#fff; font-weight:600; padding:6px 12px; }
 .bus.live { animation:pulso 1.6s infinite; }
 @keyframes pulso { 0% { transform:scale(1); } 50% { transform:scale(1.2); } 100% { transform:scale(1); } }
+/* Mapa oscuro: se invierte solo el mapa base, no los marcadores */
+html[data-tema="dark"] .leaflet-tile-pane { filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9); }
+html[data-tema="dark"] .leaflet-container { background:#1b2230; }
+html[data-tema="dark"] .leaflet-popup-content-wrapper, html[data-tema="dark"] .leaflet-popup-tip { background:var(--card); color:var(--text); }
+html[data-tema="dark"] .leaflet-control-attribution { background:rgba(19,28,46,.8); color:var(--muted); }
+html[data-tema="dark"] .leaflet-control-attribution a { color:var(--link); }

@@ -439,6 +439,36 @@
 
   $("modo").textContent = usaNube ? "Reportes compartidos" : "Modo local (demo)";
 
+  // ---------- Tema claro / oscuro ----------
+  function aplicarTema(t, guardar) {
+    document.documentElement.setAttribute("data-tema", t);
+    $("tema").textContent = t === "dark" ? "☀️" : "🌙";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", t === "dark" ? "#0b3b38" : "#0f766e");
+    if (guardar) { try { localStorage.setItem("tema", t); } catch (e) { /* ignorar */ } }
+  }
+  aplicarTema(document.documentElement.getAttribute("data-tema") || "light", false);
+  $("tema").onclick = () => aplicarTema(document.documentElement.getAttribute("data-tema") === "dark" ? "light" : "dark", true);
+
+  // ---------- Instalar como app ----------
+  let promptInstalar = null;
+  const yaInstalada = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    promptInstalar = e;
+    if (!yaInstalada) $("instalar").hidden = false;
+  });
+  $("instalar").onclick = async () => {
+    if (!promptInstalar) return;
+    promptInstalar.prompt();
+    await promptInstalar.userChoice;
+    promptInstalar = null;
+    $("instalar").hidden = true;
+  };
+  window.addEventListener("appinstalled", () => { $("instalar").hidden = true; });
+  if (!yaInstalada && /iphone|ipad|ipod/i.test(navigator.userAgent)) $("instalarIOS").hidden = false;
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+
   // ---------- Inicio ----------
   (async function init() {
     const pts = await cargarRuta();
