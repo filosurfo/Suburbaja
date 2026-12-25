@@ -154,6 +154,7 @@
     const porSesion = {};
     vivas.forEach((v) => { if (!porSesion[v.sesion] || v.ts > porSesion[v.sesion].ts) porSesion[v.sesion] = v; });
     const ahora = Date.now();
+    const tol = Lg.separacionKm(cfg, new Date(ahora));
     const out = [];
     const perdidas = []; // sesiones que dejaron de enviar: se siguen estimando desde su último punto
     Object.keys(porSesion).forEach((k) => {
@@ -171,9 +172,9 @@
     out.sort((a, b) => a.seg - b.seg);
     const unicos = [];
     out.forEach((v) => {
-      if (!unicos.some((u) => u.dir === v.dir && Math.abs(u.d - v.d) < 0.5)) unicos.push(v);
+      if (!unicos.some((u) => u.dir === v.dir && Math.abs(u.d - v.d) < tol)) unicos.push(v);
     });
-    return { vivas: unicos, perdidas };
+    return { vivas: unicos, perdidas, tol };
   }
 
   // ---------- Render ----------
@@ -187,7 +188,7 @@
     const live = pv.vivas;
     const rep = reportes.map(enriquecer).filter(Boolean).concat(pv.perdidas);
     const estimadas = Lg.buildUnits(rep, lugarD, route, cfg, Date.now())
-      .filter((u) => !live.some((v) => v.dir === u.dir && Math.abs(v.d - u.d) <= 3));
+      .filter((u) => !live.some((v) => v.dir === u.dir && Math.abs(v.d - u.d) < pv.tol));
 
     marcadores.forEach((m) => map.removeLayer(m));
     marcadores = [];

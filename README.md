@@ -33,6 +33,10 @@ GitHub Pages solo sirve archivos estáticos. Sin backend, cada persona solo ver�
 - Los datos se muestran pocos minutos y se borran automáticamente después de 1 día.
 - Para activarlo hay que correr `supabase_v2.sql` una vez en el SQL Editor (después de `supabase.sql`).
 
+## Regla de horario
+
+Como los camiones salen aproximadamente cada hora, dos camiones en la misma dirección no pueden estar a menos de `minSeparacionMin` minutos de recorrido (20 por defecto, unos 11 km). Si los reportes o ubicaciones compartidas indican dos camiones más cerca que eso, la app los considera el mismo y conserva el dato más reciente. Los reportes en direcciones opuestas nunca se mezclan. Ajusta el valor en `config.js` si el servicio cambia de frecuencia.
+
 ## Ajustes en `config.js`
 
 - `lugares`: puntos de la ruta en orden Tijuana, Tecate, El Hongo. Las coordenadas son aproximadas, verifícalas en Google Maps. Si el camión usa la carretera libre y no la cuota, agrega puntos intermedios para que la ruta calculada siga el camino real.

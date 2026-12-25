@@ -6,6 +6,11 @@ window.CONFIG = {
   // Minutos que un reporte sigue siendo válido
   vigenciaMin: 45,
 
+  // Los camiones salen aproximadamente cada hora de su origen. Dos camiones en la misma dirección
+  // no pueden estar a menos de estos minutos de recorrido uno del otro: si la app los ve más cerca,
+  // los considera el mismo camión.
+  minSeparacionMin: 20,
+
   // Ubicación compartida en vivo por pasajeros
   vigenciaVivaMin: 3,        // minutos sin recibir señal para dejar de mostrar al camión
   intervaloGPSSeg: 15,       // cada cuántos segundos se envía la ubicación

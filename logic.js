@@ -61,6 +61,11 @@
     return cfg.velocidadBaseKmh * trafficFactor(date);
   }
 
+  // Distancia mínima (km) que debe haber entre dos camiones de la misma dirección
+  function separacionKm(cfg, date) {
+    return Math.max(2.5, speedKmh(cfg, date) * ((cfg.minSeparacionMin || 0) / 60));
+  }
+
   // Avanza d0 (km) desde t0 hasta t1 (ms) en dirección dir (+1 / -1), integrando por minuto
   function advance(route, cfg, d0, dir, t0, t1) {
     let d = d0;
@@ -83,13 +88,15 @@
     const sorted = reportes.filter((r) => now - r.ts <= vig && dOf(r) !== undefined)
       .sort((a, b) => a.ts - b.ts);
     const units = [];
+    const tol = separacionKm(cfg, new Date(now));
     for (const r of sorted) {
       const d = dOf(r);
-      let match = null;
+      let match = null, mejor = Infinity;
       for (const u of units) {
         if (u.dir !== r.dir || r.ts - u.t0 > vig) continue;
         const est = advance(route, cfg, u.d0, u.dir, u.t0, r.ts);
-        if (Math.abs(est - d) <= 2.5) { match = u; break; }
+        const dif = Math.abs(est - d);
+        if (dif <= tol && dif < mejor) { match = u; mejor = dif; }
       }
       if (match) {
         match.d0 = d; match.t0 = r.ts; match.lugar = r.lugar; match.etiqueta = r.etiqueta; match.reportes++;
@@ -97,6 +104,16 @@
         units.push({ dir: r.dir, d0: d, t0: r.ts, lugar: r.lugar, etiqueta: r.etiqueta, reportes: 1 });
       }
     }
+    // Regla de horario: dos camiones de la misma dirección no pueden estar demasiado cerca.
+    // Si pasa, se conserva el que tiene el reporte más reciente.
+    const calc = units.map((u) => ({ u, d: advance(route, cfg, u.d0, u.dir, u.t0, now) }));
+    const conservados = [];
+    calc.sort((a, b) => b.u.t0 - a.u.t0);
+    for (const c of calc) {
+      if (!conservados.some((k) => k.u.dir === c.u.dir && Math.abs(k.d - c.d) < tol)) conservados.push(c);
+    }
+    units.length = 0;
+    conservados.forEach((c) => units.push(c.u));
     return units.map((u, i) => {
       const dEst = advance(route, cfg, u.d0, u.dir, u.t0, now);
       const minutos = Math.max(0, (now - u.t0) / 60000);
@@ -143,7 +160,7 @@
     return { lugar, dir };
   }
 
-  const api = { haversine, buildRoute, nearest, projectOnRoute, pointAt, trafficFactor, speedKmh, advance, buildUnits, parseMensaje };
+  const api = { haversine, buildRoute, nearest, projectOnRoute, separacionKm, pointAt, trafficFactor, speedKmh, advance, buildUnits, parseMensaje };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Logic = api;
 })(typeof window !== "undefined" ? window : globalThis);
